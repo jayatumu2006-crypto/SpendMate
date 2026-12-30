@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendMate | Personal Finance Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>💰 SpendMate</h2>
+            <p class="tagline">Manage your money smartly</p>
+
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#add-transaction">Add Transaction</a>
+                <a href="#transactions">Transactions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Personal Finance Manager
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header" id="dashboard">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Track your income and expenses easily.</p>
+                </div>
+
+                <span class="welcome">Welcome to SpendMate!</span>
+            </header>
+
+            <!-- Dashboard Summary -->
+            <section class="summary-cards">
+
+                <div class="card income">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹0.00</h2>
+                </div>
+
+                <div class="card expense">
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpenses">₹0.00</h2>
+                </div>
+
+                <div class="card balance">
+                    <p>Available Balance</p>
+                    <h2 id="balance">₹0.00</h2>
+                </div>
+
+                <div class="card count">
+                    <p>Total Transactions</p>
+                    <h2 id="totalTransactions">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Add Transaction Form -->
+            <section class="section" id="add-transaction">
+
+                <h2>Add New Transaction</h2>
+                <p class="section-description">
+                    Enter your income or expense details.
+                </p>
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="INCOME">Income</option>
+                            <option value="EXPENSE">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount"
+                            placeholder="Enter amount"
+                            min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category"
+                            placeholder="Example: Food, Salary"
+                            required maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <input type="text" id="description"
+                            placeholder="Enter transaction description">
+                    </div>
+
+                    <button type="submit" id="submitButton">
+                        Add Transaction
+                    </button>
+
+                </form>
+
+                <p id="message" role="status"></p>
+
+            </section>
+
+            <!-- Transactions Table -->
+            <section class="section" id="transactions">
+
+                <h2>Recent Transactions</h2>
+                <p class="section-description">
+                    View and manage your transactions.
+                </p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable">
+                            <tr>
+                                <td colspan="7">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 SpendMate | Personal Finance Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
